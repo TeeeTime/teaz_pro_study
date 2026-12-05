@@ -17,10 +17,17 @@ const emit = defineEmits<{ solved: [] }>()
  * slot markup is inserted by us after rendering: markdown-it never sees HTML.
  */
 const uid = useId()
-const MARKER = 'GAPSLOTMARKER'
+/*
+ * Marker edges are private-use characters, not letters: like {{ }}, they leave
+ * a neighbouring $ a valid formula delimiter. The math plugin ignores a $ right
+ * after or before a letter, digit or _, so a word marker turned "{{1}}$\cdot n$"
+ * into raw LaTeX.
+ */
+const OPEN = ''
+const CLOSE = ''
 const html = computed(() =>
-  renderMarkdown(props.block.text.replace(/\{\{(\d+)\}\}/g, `${MARKER}$1${MARKER}`)).replace(
-    new RegExp(`${MARKER}(\\d+)${MARKER}`, 'g'),
+  renderMarkdown(props.block.text.replace(/\{\{(\d+)\}\}/g, `${OPEN}$1${CLOSE}`)).replace(
+    new RegExp(`${OPEN}(\\d+)${CLOSE}`, 'g'),
     (_, n) => `<span class="cloze__slot" id="${uid}-gap-${n}"></span>`,
   ),
 )
