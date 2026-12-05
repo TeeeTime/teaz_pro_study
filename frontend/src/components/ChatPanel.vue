@@ -74,11 +74,9 @@ async function decide(message: ChatMessage, action: 'apply' | 'discard') {
   }
 }
 
+/** "Change page 2", for the list; the page's title follows it, rendered as markdown. */
 function describe(operation: Proposal['operations'][number]): string {
-  const page = operation.position + 1
-  return operation.op === 'delete'
-    ? `${OP_LABEL.delete} page ${page}`
-    : `${OP_LABEL[operation.op]} page ${page}: ${operation.page?.title ?? ''}`
+  return `${OP_LABEL[operation.op]} page ${operation.position + 1}`
 }
 </script>
 
@@ -103,9 +101,14 @@ function describe(operation: Proposal['operations'][number]): string {
 
         <div v-if="message.proposal" class="proposal">
           <span class="proposal__label">Proposed changes</span>
-          <p class="proposal__summary">{{ message.proposal.summary }}</p>
+          <!-- Written by the AI like the message itself: markdown and $math$. -->
+          <Markdown class="proposal__summary" :text="message.proposal.summary" />
           <ul class="proposal__ops">
-            <li v-for="(operation, i) in message.proposal.operations" :key="i">{{ describe(operation) }}</li>
+            <li v-for="(operation, i) in message.proposal.operations" :key="i">
+              {{ describe(operation) }}<template v-if="operation.op !== 'delete' && operation.page?.title"
+                >: <Markdown inline :text="operation.page.title"
+              /></template>
+            </li>
           </ul>
           <div v-if="message.proposalStatus === 'PENDING'" class="proposal__actions">
             <button
