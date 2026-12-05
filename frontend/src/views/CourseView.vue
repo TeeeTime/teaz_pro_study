@@ -127,11 +127,11 @@ function formatSize(bytes: number): string {
       </p>
       <div v-else-if="course.status === 'FAILED'" class="notice notice--error failed" role="alert">
         <span>{{ course.statusMessage ?? 'The analysis failed.' }}</span>
-        <button type="button" class="button" @click="retry">Try again</button>
+        <button type="button" class="btn" @click="retry">Try again</button>
       </div>
 
       <section class="section">
-        <h2 class="label">Lectures</h2>
+        <h2 class="section-label">Lectures</h2>
         <p v-if="!course.lectures.length && course.status !== 'ANALYZING'" class="empty">
           Upload lecture slides, a script or photos of notes. Claude splits them into lectures; each lecture becomes
           clickable study pages with tasks.
@@ -152,7 +152,7 @@ function formatSize(bytes: number): string {
       </section>
 
       <section class="section">
-        <h2 class="label">{{ course.files.length ? 'Add material' : 'Upload material' }}</h2>
+        <h2 class="section-label">{{ course.files.length ? 'Add material' : 'Upload material' }}</h2>
         <div
           class="drop"
           :class="{ 'drop--active': dragging, 'drop--disabled': busy }"
@@ -166,7 +166,7 @@ function formatSize(bytes: number): string {
               New material becomes new lectures after the existing ones.
             </template>
           </p>
-          <button type="button" class="button" :disabled="busy" @click="fileInput?.click()">Choose files</button>
+          <button type="button" class="btn" :disabled="busy" @click="fileInput?.click()">Choose files</button>
           <input
             ref="fileInput"
             type="file"
@@ -192,7 +192,7 @@ function formatSize(bytes: number): string {
       </section>
 
       <section class="section section--end">
-        <button type="button" class="button" :class="{ 'button--primary': confirmDelete }" @click="remove">
+        <button type="button" class="btn" :class="{ 'btn--primary': confirmDelete }" @click="remove">
           {{ confirmDelete ? 'Really delete course and all progress?' : 'Delete course' }}
         </button>
       </section>

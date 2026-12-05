@@ -48,9 +48,9 @@ function statusText(course: CourseSummary): string | null {
     <form class="create" @submit.prevent="create">
       <label class="create__field">
         <span class="label">New course</span>
-        <input v-model="title" class="create__input" type="text" placeholder="e.g. Operations Research" maxlength="200" />
+        <input v-model="title" class="field field--on-page" type="text" placeholder="e.g. Operations Research" maxlength="200" />
       </label>
-      <button type="submit" class="button button--primary" :disabled="creating || !title.trim()">Create</button>
+      <button type="submit" class="btn btn--primary" :disabled="creating || !title.trim()">Create</button>
     </form>
 
     <p v-if="error" class="notice notice--error" role="alert">{{ error }}</p>
@@ -87,23 +87,7 @@ function statusText(course: CourseSummary): string | null {
   display: flex;
   flex: 1 1 260px;
   flex-direction: column;
-  gap: 4px;
   max-width: 480px;
-}
-
-.create__input {
-  padding: 8px 10px;
-  font: inherit;
-  font-size: 0.9rem;
-  color: var(--color-text-primary);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-}
-
-.create__input:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 1px;
 }
 
 .empty {

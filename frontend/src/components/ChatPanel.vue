@@ -110,13 +110,13 @@ function describe(operation: Proposal['operations'][number]): string {
           <div v-if="message.proposalStatus === 'PENDING'" class="proposal__actions">
             <button
               type="button"
-              class="button button--primary"
+              class="btn btn--primary"
               :disabled="busyId === message.id"
               @click="decide(message, 'apply')"
             >
               Apply
             </button>
-            <button type="button" class="button" :disabled="busyId === message.id" @click="decide(message, 'discard')">
+            <button type="button" class="btn" :disabled="busyId === message.id" @click="decide(message, 'discard')">
               Discard
             </button>
           </div>
@@ -138,7 +138,7 @@ function describe(operation: Proposal['operations'][number]): string {
         aria-label="Message"
         @keydown="onKeydown"
       />
-      <button type="submit" class="button button--primary" :disabled="!enabled || sending || !draft.trim()">Send</button>
+      <button type="submit" class="btn btn--primary" :disabled="!enabled || sending || !draft.trim()">Send</button>
     </form>
   </aside>
 </template>

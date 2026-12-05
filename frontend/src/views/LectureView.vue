@@ -144,7 +144,7 @@ async function resetProgress() {
       <header class="head">
         <h1 class="view__title">{{ lecture.title }}</h1>
         <ProgressBar v-if="pages.length" :progress="progress" label="Lecture progress" class="head__progress" />
-        <button type="button" class="button chat-toggle" :aria-expanded="chatOpen" @click="chatOpen = !chatOpen">
+        <button type="button" class="btn chat-toggle" :aria-expanded="chatOpen" @click="chatOpen = !chatOpen">
           {{ chatOpen ? 'Hide chat' : 'Chat' }}
         </button>
       </header>
@@ -157,7 +157,7 @@ async function resetProgress() {
           </p>
           <div v-else-if="lecture.pagesStatus === 'FAILED'" class="notice notice--error failed" role="alert">
             <span>{{ lecture.statusMessage ?? 'Creating the pages failed.' }}</span>
-            <button type="button" class="button" @click="retry">Try again</button>
+            <button type="button" class="btn" @click="retry">Try again</button>
           </div>
 
           <template v-if="lecture.pagesStatus === 'READY' && page">
@@ -189,19 +189,19 @@ async function resetProgress() {
                 <RouterLink
                   v-if="lecture.nextLectureId"
                   :to="{ name: 'lecture', params: { id: lecture.nextLectureId } }"
-                  class="button button--primary"
+                  class="btn btn--primary"
                 >
                   Next lecture
                 </RouterLink>
-                <RouterLink :to="{ name: 'course', params: { id: lecture.courseId } }" class="button">
+                <RouterLink :to="{ name: 'course', params: { id: lecture.courseId } }" class="btn">
                   Back to course
                 </RouterLink>
-                <button type="button" class="button" @click="resetProgress">Start over</button>
+                <button type="button" class="btn" @click="resetProgress">Start over</button>
               </div>
             </section>
 
             <article v-else class="card page">
-              <span class="label">Page {{ pageIndex + 1 }} of {{ pages.length }}<template v-if="page.completed"> · done</template></span>
+              <span class="section-label">Page {{ pageIndex + 1 }} of {{ pages.length }}<template v-if="page.completed"> · done</template></span>
               <h2 class="card__title">{{ page.title }}</h2>
               <BlockView
                 v-for="(block, index) in page.blocks"
@@ -210,13 +210,13 @@ async function resetProgress() {
                 @solved="onSolved(index)"
               />
               <footer class="page__nav">
-                <button type="button" class="button" :disabled="pageIndex === 0" @click="goTo(pageIndex - 1)">
+                <button type="button" class="btn" :disabled="pageIndex === 0" @click="goTo(pageIndex - 1)">
                   Previous
                 </button>
                 <span v-if="taskIndices.length && !page.completed" class="page__hint">
                   {{ solved.size }}/{{ taskIndices.length }} tasks solved
                 </span>
-                <button type="button" class="button button--primary" @click="next">
+                <button type="button" class="btn btn--primary" @click="next">
                   {{ isLast ? 'Finish lecture' : 'Next' }}
                 </button>
               </footer>
